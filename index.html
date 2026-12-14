@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sawasdee! — Học Tiếng Thái Cho Người Mới Bắt Đầu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">ส</div>
+        <div>
+          <div class="brand-title">Sawasdee!</div>
+          <div class="brand-sub">Tiếng Thái cho người mới</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-icon">🏠</span>
+          <span>Tổng quan</span>
+        </button>
+        <button class="nav-item" data-view="alphabet">
+          <span class="nav-icon">ก</span>
+          <span>Bảng chữ cái & Thanh điệu</span>
+        </button>
+        <button class="nav-item" data-view="vocabulary">
+          <span class="nav-icon">🗂️</span>
+          <span>Từ vựng & Flashcard</span>
+        </button>
+        <button class="nav-item" data-view="phrases">
+          <span class="nav-icon">💬</span>
+          <span>Giao tiếp thực tế</span>
+        </button>
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-icon">🎯</span>
+          <span>Luyện tập & Kiểm tra</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="speech-settings">
+          <div class="setting-label">Tốc độ phát âm</div>
+          <div class="speed-toggle" role="group" aria-label="Tốc độ phát âm">
+            <button class="speed-btn active" data-rate="0.9">Bình thường</button>
+            <button class="speed-btn" data-rate="0.65">Chậm (0.65x)</button>
+          </div>
+        </div>
+        <button class="theme-btn" id="themeToggle" title="Đổi giao diện Sáng / Tối">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Chế độ tối</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Topbar -->
+    <header class="mobile-header">
+      <button class="menu-btn" id="menuToggle" aria-label="Mở menu">☰</button>
+      <div class="mobile-brand">
+        <span class="thai-inline">สวัสดี</span> Sawasdee!
+      </div>
+      <div class="xp-pill" id="mobileXp">0 XP</div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="topbar">
+        <div class="topbar-greeting">
+          <h1 id="pageTitle">Tổng quan lộ trình</h1>
+          <p id="pageSubtitle">Bắt đầu từ những bước cơ bản nhất để đọc, nghe và nói tiếng Thái tự tin.</p>
+        </div>
+        <div class="stats-bar">
+          <div class="stat-chip" title="Điểm kinh nghiệm">
+            <span>⚡</span>
+            <strong id="xpCount">0</strong> XP
+          </div>
+          <div class="stat-chip" title="Số từ đã thuộc">
+            <span>✅</span>
+            <strong id="masteredCount">0</strong> từ đã thuộc
+          </div>
+        </div>
+      </div>
+
+      <!-- View: Home -->
+      <section class="view active" id="view-home">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="badge">Lộ trình người mới • A0 → A1</span>
+            <h2>Chào mừng bạn đến với <span class="thai-inline">ภาษาไทย</span> (Tiếng Thái)</h2>
+            <p>
+              Tiếng Thái không có khoảng trắng giữa các từ và có 5 thanh điệu. Đừng lo!
+              Hãy đi theo 4 bước dưới đây: làm quen 3 nhóm phụ âm, học từ vựng thiết yếu bằng Flashcard,
+              luyện mẫu câu giao tiếp và làm bài kiểm tra nhanh.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-goto="alphabet">Bắt đầu học chữ cái →</button>
+              <button class="btn btn-secondary" data-goto="phrases">Học câu giao tiếp ngay</button>
+            </div>
+          </div>
+          <div class="hero-sample">
+            <div class="sample-label">Câu đầu tiên của bạn</div>
+            <div class="thai-big">สวัสดีครับ / ค่ะ</div>
+            <div class="phonetic">Sa-wàt-dii khráp (nam) / khâ (nữ)</div>
+            <div class="meaning">Xin chào! (Lịch sự)</div>
+            <button class="btn-audio-pill" data-speak="สวัสดีครับ">🔊 Nghe phát âm</button>
+          </div>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card" data-goto="alphabet">
+            <div class="roadmap-step">Bước 1</div>
+            <div class="roadmap-icon">ก ข ค</div>
+            <h3>Phụ âm, Nguyên âm & 5 Thanh điệu</h3>
+            <p>Hiểu 3 nhóm phụ âm (Trung, Cao, Thấp), các nguyên âm cơ bản và biểu đồ 5 thanh điệu.</p>
+            <span class="card-link">Khám phá ngay →</span>
+          </article>
+
+          <article class="roadmap-card" data-goto="vocabulary">
+            <div class="roadmap-step">Bước 2</div>
+            <div class="roadmap-icon">🗂️</div>
+            <h3>Từ vựng chủ đề & Flashcard</h3>
+            <p>Chào hỏi, số đếm, ẩm thực, du lịch, gia đình. Lật thẻ ghi nhớ và nghe phát âm chuẩn.</p>
+            <span class="card-link">Mở bộ thẻ →</span>
+          </article>
+
+          <article class="roadmap-card" data-goto="phrases">
+            <div class="roadmap-step">Bước 3</div>
+            <div class="roadmap-icon">💬</div>
+            <h3>Mẫu câu & Hội thoại thực tế</h3>
+            <p>Gọi món, hỏi giá, đi taxi, làm quen kèm giải thích văn hóa sử dụng ครับ / ค่ะ.</p>
+            <span class="card-link">Luyện giao tiếp →</span>
+          </article>
+
+          <article class="roadmap-card" data-goto="quiz">
+            <div class="roadmap-step">Bước 4</div>
+            <div class="roadmap-icon">🎯</div>
+            <h3>Kiểm tra nhanh & Nghe hiểu</h3>
+            <p>Trắc nghiệm mặt chữ, từ vựng và luyện nghe tiếng Thái để củng cố trí nhớ.</p>
+            <span class="card-link">Làm bài test →</span>
+          </article>
+        </div>
+
+        <div class="tip-banner">
+          <div class="tip-icon">💡</div>
+          <div>
+            <strong>Mẹo cho người Việt học tiếng Thái:</strong> Tiếng Thái và tiếng Việt có rất nhiều điểm tương đồng về thanh điệu và cấu trúc câu (Chủ ngữ + Động từ + Tân ngữ). Điểm khác lớn nhất là giới từ lịch sự ở cuối câu: nam dùng <strong>ครับ (khráp)</strong>, nữ dùng <strong>ค่ะ (khâ)</strong> cho câu trần thuật hoặc <strong>คะ (khá)</strong> cho câu hỏi.
+          </div>
+        </div>
+
+        <div class="idol-showcase">
+          <div class="showcase-header">
+            <div>
+              <span class="badge">🌟 Đu Idol & Fandom</span>
+              <h3>Bộ sưu tập Photocard Idol — Bấm vào ảnh để nghe tiếng Thái</h3>
+            </div>
+            <button class="btn btn-secondary" data-goto="vocabulary">Học từ vựng Idol →</button>
+          </div>
+          <div class="idol-gallery" id="idolGallery"></div>
+        </div>
+      </section>
+
+      <!-- View: Alphabet & Tones -->
+      <section class="view" id="view-alphabet">
+        <div class="subtabs" role="tablist">
+          <button class="subtab active" data-subtab="consonants">Phụ âm (พยัญชนะ)</button>
+          <button class="subtab" data-subtab="vowels">Nguyên âm (สระ)</button>
+          <button class="subtab" data-subtab="tones">5 Thanh điệu (วรรณยุกต์)</button>
+        </div>
+
+        <!-- Consonants Tab -->
+        <div class="subview active" id="subview-consonants">
+          <div class="filter-bar">
+            <span class="filter-label">Nhóm phụ âm:</span>
+            <button class="filter-pill active" data-class="all">Tất cả (tiêu biểu)</button>
+            <button class="filter-pill class-mid" data-class="mid">Nhóm Trung (กลาง)</button>
+            <button class="filter-pill class-high" data-class="high">Nhóm Cao (สูง)</button>
+            <button class="filter-pill class-low" data-class="low">Nhóm Thấp (ต่ำ)</button>
+          </div>
+          <p class="section-note">
+            Trong tiếng Thái có 44 phụ âm chia làm 3 nhóm (Trung, Cao, Thấp) để quyết định thanh điệu khi ghép vần. Bấm vào từng thẻ để nghe cách đọc tên chữ cái.
+          </p>
+          <div class="char-grid" id="consonantGrid"></div>
+        </div>
+
+        <!-- Vowels Tab -->
+        <div class="subview" id="subview-vowels">
+          <p class="section-note">
+            Nguyên âm tiếng Thái có cặp <strong>ngắn - dài</strong> và có thể đứng trước, sau, trên hoặc dưới phụ âm (ký hiệu <strong>อ</strong> đại diện cho vị trí phụ âm).
+          </p>
+          <div class="char-grid" id="vowelGrid"></div>
+        </div>
+
+        <!-- Tones Tab -->
+        <div class="subview" id="subview-tones">
+          <p class="section-note">
+            Tiếng Thái có 5 thanh điệu. Lưu ý: tiếng Thái chỉ có 4 dấu thanh (không có dấu cho thanh Ngang).
+          </p>
+          <div class="tone-grid" id="toneGrid"></div>
+        </div>
+      </section>
+
+      <!-- View: Vocabulary & Flashcards -->
+      <section class="view" id="view-vocabulary">
+        <div class="vocab-controls">
+          <div class="topic-pills" id="topicPills"></div>
+          <div class="mode-switch">
+            <button class="mode-btn active" data-vmode="list">📋 Danh sách</button>
+            <button class="mode-btn" data-vmode="flashcard">🃏 Flashcard</button>
+          </div>
+        </div>
+
+        <!-- List Mode -->
+        <div id="vocabListMode">
+          <div class="vocab-grid" id="vocabGrid"></div>
+        </div>
+
+        <!-- Flashcard Mode -->
+        <div id="vocabFlashcardMode" class="hidden">
+          <div class="flashcard-stage">
+            <div class="flashcard-progress">
+              <span id="fcCounter">Thẻ 1 / 10</span>
+              <span id="fcTopicBadge" class="badge">Chủ đề</span>
+            </div>
+
+            <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Lật thẻ flashcard">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-hint">Bấm để lật thẻ</div>
+                  <div class="fc-thai" id="fcThai">สวัสดี</div>
+                  <button class="btn-audio-pill" id="fcSpeakBtn" type="button">🔊 Nghe</button>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-visual" id="fcVisual"></div>
+                  <div class="fc-phonetic" id="fcPhonetic">sa-wàt-dii</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard-actions">
+              <button class="btn btn-secondary" id="fcPrev">← Trước</button>
+              <button class="btn btn-success" id="fcMaster">✅ Đánh dấu đã thuộc</button>
+              <button class="btn btn-secondary" id="fcNext">Tiếp →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Phrases & Dialogues -->
+      <section class="view" id="view-phrases">
+        <div class="phrase-layout">
+          <div class="phrase-categories" id="phraseCategories"></div>
+          <div class="phrase-content">
+            <div class="phrase-list" id="phraseList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Quiz -->
+      <section class="view" id="view-quiz">
+        <div class="quiz-setup" id="quizSetup">
+          <h2>Chọn chế độ luyện tập</h2>
+          <p>Mỗi bài gồm 8 câu hỏi trắc nghiệm giúp bạn phản xạ nhanh với mặt chữ, âm thanh và nghĩa tiếng Việt.</p>
+          <div class="quiz-modes">
+            <button class="quiz-mode-card" data-qtype="vocab">
+              <div class="qm-icon">📖</div>
+              <h3>Nghĩa từ vựng</h3>
+              <p>Xem chữ Thái và chọn nghĩa tiếng Việt đúng.</p>
+            </button>
+            <button class="quiz-mode-card" data-qtype="listening">
+              <div class="qm-icon">🎧</div>
+              <h3>Nghe & Chọn đáp án</h3>
+              <p>Nghe phát âm tiếng Thái và chọn từ tương ứng.</p>
+            </button>
+            <button class="quiz-mode-card" data-qtype="alphabet">
+              <div class="qm-icon">ก</div>
+              <h3>Nhận diện phụ âm</h3>
+              <p>Nhận biết âm đọc và nhóm thanh của phụ âm Thái.</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-active hidden" id="quizActive">
+          <div class="quiz-header">
+            <span id="quizProgressText">Câu 1 / 8</span>
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quizProgressFill"></div>
+            </div>
+            <span id="quizScoreText">Điểm: 0</span>
+          </div>
+
+          <div class="quiz-card">
+            <div class="quiz-prompt-label" id="quizPromptLabel">Từ này có nghĩa là gì?</div>
+            <div class="quiz-question" id="quizQuestion">ขอบคุณ</div>
+            <div class="quiz-sub" id="quizSub"></div>
+            <button class="btn-audio-pill" id="quizAudioBtn" type="button">🔊 Nghe lại</button>
+
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback hidden" id="quizFeedback"></div>
+          </div>
+
+          <div class="quiz-footer">
+            <button class="btn btn-secondary" id="quizQuit">Thoát</button>
+            <button class="btn btn-primary hidden" id="quizNext">Câu tiếp theo →</button>
+          </div>
+        </div>
+
+        <div class="quiz-result hidden" id="quizResult">
+          <div class="result-emoji" id="resultEmoji">🎉</div>
+          <h2 id="resultTitle">Hoàn thành xuất sắc!</h2>
+          <p id="resultSummary">Bạn trả lời đúng 7/8 câu và nhận được +70 XP.</p>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="quizRetry">Làm lại bài khác</button>
+            <button class="btn btn-secondary" id="quizBack">Chọn chế độ khác</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast notification for speech fallback / XP -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/visuals.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
