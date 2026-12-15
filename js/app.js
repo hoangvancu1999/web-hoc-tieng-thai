@@ -449,6 +449,26 @@
       document.getElementById("sidebar").classList.toggle("open");
     });
 
+    // Speech source
+    document.querySelectorAll(".voice-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".voice-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const src = btn.dataset.vsrc;
+        window.ThaiSpeech.setSource(src);
+        const statusEl = document.getElementById("voiceStatus");
+        if (statusEl) {
+          statusEl.textContent =
+            src === "online"
+              ? "Đang dùng giọng Thái Online"
+              : window.ThaiSpeech.hasSystemThaiVoice()
+              ? "Máy có sẵn giọng Thái (th-TH)"
+              : "Máy chưa cài giọng Thái — nên dùng Online";
+        }
+        speak("สวัสดี");
+      });
+    });
+
     // Speech speed
     document.querySelectorAll(".speed-btn").forEach((btn) => {
       btn.addEventListener("click", () => {

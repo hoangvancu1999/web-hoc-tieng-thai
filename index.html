@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>Sawasdee! — Học Tiếng Thái Cho Người Mới Bắt Đầu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,6 +49,14 @@
       </nav>
 
       <div class="sidebar-footer">
+        <div class="speech-settings">
+          <div class="setting-label">Giọng đọc tiếng Thái</div>
+          <div class="voice-toggle" role="group" aria-label="Nguồn giọng đọc">
+            <button class="voice-btn active" data-vsrc="online">🌐 Thái chuẩn</button>
+            <button class="voice-btn" data-vsrc="system">💻 Máy</button>
+          </div>
+          <div class="voice-status" id="voiceStatus">Đang dùng giọng Thái Online</div>
+        </div>
         <div class="speech-settings">
           <div class="setting-label">Tốc độ phát âm</div>
           <div class="speed-toggle" role="group" aria-label="Tốc độ phát âm">

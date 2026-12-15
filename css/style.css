@@ -188,7 +188,8 @@ body {
   margin-bottom: 6px;
 }
 
-.speed-toggle {
+.speed-toggle,
+.voice-toggle {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
@@ -197,7 +198,8 @@ body {
   border-radius: 10px;
 }
 
-.speed-btn {
+.speed-btn,
+.voice-btn {
   border: none;
   background: transparent;
   color: var(--text-muted);
@@ -209,10 +211,17 @@ body {
   cursor: pointer;
 }
 
-.speed-btn.active {
+.speed-btn.active,
+.voice-btn.active {
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--shadow-sm);
+}
+
+.voice-status {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 5px;
 }
 
 .theme-btn {
